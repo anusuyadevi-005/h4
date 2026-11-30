@@ -156,7 +156,7 @@ function About() {
                 marginTop: 32
               }}>
                 {[
-                  { num: "1500+", label: "Members" },
+                  { num: "2000+", label: "Members" },
                   { num: "10+",   label: "Trainers" },
                   { num: "50+",   label: "Machines" },
                   { num: "5",     label: "Stars Rating" },
@@ -220,6 +220,7 @@ function About() {
               <motion.div
                 animate={{ y: [-10, 10, -10], rotateZ: [-2, 2, -2] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:block"
                 style={{
                   position: "absolute", bottom: -24, left: -24,
                   background: "#f5c518", color: "#000",
@@ -228,14 +229,15 @@ function About() {
                   border: "1px solid #ffd700",
                 }}
               >
-                <p style={{ fontSize: 24, fontWeight: 900, lineHeight: 1, margin: 0 }}>5AM</p>
-                <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "1px", marginTop: 4, margin: 0 }}>Opens Daily</p>
-                <p style={{ fontSize: 9, opacity: 0.7, margin: 0 }}>Till 11PM</p>
+                <p style={{ fontSize: 22, fontWeight: 900, lineHeight: 1, margin: 0 }}>5AM–11PM</p>
+                <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "1px", marginTop: 4, margin: 0 }}>Mon – Sat</p>
+                <p style={{ fontSize: 9, opacity: 0.8, margin: "2px 0 0", fontWeight: 600 }}>Sun: 7AM – 1PM</p>
               </motion.div>
 
               <motion.div
                 animate={{ y: [10, -10, 10], rotateZ: [2, -2, 2] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="hidden sm:block"
                 style={{
                   position: "absolute", top: -20, right: -20,
                   background: "#000", border: "1px solid rgba(245,197,24,0.3)",
@@ -367,7 +369,7 @@ function About() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 32, alignItems: "stretch" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 32, alignItems: "stretch" }}>
             {/* Info Cards */}
             <div style={{ display: "flex", flexDirection: "column", gap: 16, justifyContent: "center" }}>
               {[
@@ -380,7 +382,7 @@ function About() {
                 },
                 {
                   icon: <FaClock />, title: "Timings",
-                  content: "Monday – Sunday\n5:00 AM – 11:00 PM (Both Branches)",
+                  content: "Mon – Sat: 5:00 AM – 11:00 PM\nSunday: 7:00 AM – 1:00 PM (Both Branches)",
                 },
                 {
                   icon: <FaPhone />, title: "Direct Phone",

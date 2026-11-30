@@ -101,7 +101,7 @@ function Branches() {
         </div>
 
         {/* Branch Cards Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 28, marginBottom: 48 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 28, marginBottom: 48 }}>
           {branches.map((branch, idx) => {
             const isSelected = branch.id === activeBranchId;
             return (
@@ -431,7 +431,7 @@ function Branches() {
                 Common to Both H4 Fitness Studios
               </h4>
               <p style={{ color: "#999", fontSize: 13, margin: "4px 0 0" }}>
-                Both branches offer 5:00 AM – 11:00 PM access, certified personal trainers, sanitized workout floors, and personalized fitness goal tracking.
+                Both branches offer Mon–Sat 5:00 AM – 11:00 PM & Sun 7:00 AM – 1:00 PM access, certified personal trainers, sanitized workout floors, and personalized fitness goal tracking.
               </p>
             </div>
           </div>

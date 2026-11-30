@@ -17,11 +17,11 @@ const checklist = [
   "Flexible batch timings for all schedules",
   "InBody medical-grade body analysis",
   "Nutrition & diet counseling",
-  "Open every day: 5AM to 11PM",
+  "Mon–Sat: 5AM to 11PM | Sun: 7AM to 1PM",
 ];
 
 const quickStats = [
-  { num: "1500+", label: "Members" },
+  { num: "2000+", label: "Members" },
   { num: "10+",   label: "Trainers" },
   { num: "50+",   label: "Machines" },
 ];

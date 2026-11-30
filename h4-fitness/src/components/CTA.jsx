@@ -87,7 +87,7 @@ function CTA() {
           transition={{ delay: 0.3 }}
           style={{ color: "#888", fontSize: 16, marginTop: 24, lineHeight: 1.7, maxWidth: 500, marginLeft: "auto", marginRight: "auto" }}
         >
-          Join 1500+ members who have transformed their lives at H4 Fitness Studio.
+          Join 2000+ members who have transformed their lives at H4 Fitness Studio.
           Your first session is on us!
         </motion.p>
 

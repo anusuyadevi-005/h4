@@ -110,7 +110,9 @@ function Footer() {
                 "Strength Training",
                 "HIIT Workouts",
                 "Weight Loss",
-                "Cardio Zone",
+                "Zumba Classes",
+                "Gymnastics for Kids",
+                "Personal Training",
                 "Group Classes",
                 "InBody Analysis",
               ].map((item) => (
@@ -197,9 +199,12 @@ function Footer() {
                 </div>
               </li>
 
-              <li style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <FaClock style={{ color: "#d4a200", fontSize: 13, flexShrink: 0 }} />
-                <p style={{ color: "#444", fontSize: 14, margin: 0, fontWeight: 600 }}>Mon–Sun: 5AM – 11PM</p>
+              <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <FaClock style={{ color: "#d4a200", fontSize: 13, flexShrink: 0, marginTop: 3 }} />
+                <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  <p style={{ color: "#444", fontSize: 14, margin: 0, fontWeight: 600 }}>Mon–Sat: 5AM – 11PM</p>
+                  <p style={{ color: "#444", fontSize: 13, margin: 0, fontWeight: 600 }}>Sun: 7AM – 1PM</p>
+                </div>
               </li>
 
             </ul>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaPlay, FaStar, FaMapMarkerAlt } from "react-icons/fa";
+import { FaArrowRight, FaPlay, FaStar } from "react-icons/fa";
 
 const HERO_IMAGES = [
   "/gym/gym1.jpg",  // H4 Fitness – machine floor (wide)
@@ -15,9 +15,9 @@ const words = ["STRONGER", "FASTER", "LEANER", "BETTER"];
 
 const STATS = [
   { num: "2",     label: "Flagship Branches" },
-  { num: "1500+", label: "Happy Members" },
+  { num: "2000+", label: "Happy Members" },
   { num: "4.9★",  label: "310+ Google Reviews" },
-  { num: "5AM–11PM", label: "Open Daily (Both Branches)" },
+  { num: "5AM–11PM", label: "Mon–Sat · Sun 7AM–1PM" },
 ];
 
 function Hero() {
@@ -199,7 +199,7 @@ function Hero() {
                 ))}
               </div>
               <p className="text-gray-400 text-xs mt-0.5">
-                <span className="text-white font-bold">1500+</span> happy members
+                <span className="text-white font-bold">2000+</span> happy members
               </p>
             </div>
           </motion.div>

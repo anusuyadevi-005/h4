@@ -65,6 +65,50 @@ function Contact() {
     }
   }, [titleText, inView]);
 
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    branch: "medavakkam",
+    message: "",
+  });
+  const [errorMsg, setErrorMsg] = useState("");
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState("");
+
+  const branchLabels = {
+    medavakkam: "Branch 1 · Medavakkam (Mambakkam–Medavakkam Main Rd)",
+    semmancheri: "Branch 2 · Semmancheri (Nookampalayam Link Rd)",
+    both: "Both / Need guidance on nearest location",
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const name = formData.name.trim();
+    const phone = formData.phone.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !phone) {
+      setErrorMsg("Please enter your name and phone number before submitting.");
+      return;
+    }
+
+    setErrorMsg("");
+    const lines = [
+      "Hello H4 Fitness Studio! New Contact Inquiry:",
+      "",
+      `*Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      email ? `*Email:* ${email}` : null,
+      `*Preferred Branch:* ${branchLabels[formData.branch] || formData.branch}`,
+      message ? `*Message:* ${message}` : null,
+    ].filter(Boolean);
+
+    const whatsappUrl = `https://wa.me/919840431433?text=${encodeURIComponent(lines.join("\n"))}`;
+    setLastWhatsappUrl(whatsappUrl);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <main className="page-wrapper">
       {/* ── Page Hero ── */}
@@ -140,8 +184,8 @@ function Contact() {
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 64
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+            gap: "clamp(32px, 5vw, 64px)"
           }}>
 
             {/* Left Col: Info */}
@@ -200,7 +244,7 @@ function Contact() {
                   {[
                     { icon: <FaInstagram />, href: "#", color: "#e1306c" },
                     { icon: <FaFacebookF />, href: "#", color: "#1877f2" },
-                    { icon: <FaWhatsapp />, href: "tel:+919840431433", color: "#25D366" }
+                    { icon: <FaWhatsapp />, href: "https://wa.me/919840431433", color: "#25D366", external: true }
                   ].map((s, i) => (
                     <motion.a
                       key={i}
@@ -209,6 +253,8 @@ function Contact() {
                       viewport={{ once: true }}
                       transition={{ delay: 0.4 + i * 0.1, type: "spring", bounce: 0.5 }}
                       href={s.href}
+                      target={s.external ? "_blank" : undefined}
+                      rel={s.external ? "noopener noreferrer" : undefined}
                       whileHover={{ scale: 1.15, y: -5, backgroundColor: s.color, borderColor: s.color, color: "#fff" }}
                       style={{
                         width: 44, height: 44, borderRadius: "50%",
@@ -232,28 +278,38 @@ function Contact() {
               transition={{ duration: 0.6 }}
               style={{
                 background: "#111", border: "1px solid #222",
-                borderRadius: 24, padding: "40px",
+                borderRadius: 24, padding: "clamp(20px, 4vw, 40px)",
                 boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
               }}
             >
               <h3 style={{ color: "#fff", fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Send a Message</h3>
-              <p style={{ color: "#777", fontSize: 14, marginBottom: 32 }}>We'll get back to you as soon as possible.</p>
+              <p style={{ color: "#777", fontSize: 14, marginBottom: 32 }}>Fill in your details and submit directly to our WhatsApp (+91 98404 31433).</p>
 
-              <form style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                {["Name", "Phone Number", "Email Address"].map((label, i) => (
+              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                {[
+                  { key: "name", label: "Name", type: "text", placeholder: "Enter your name", required: true },
+                  { key: "phone", label: "Phone Number", type: "tel", placeholder: "Enter your phone number", required: true },
+                  { key: "email", label: "Email Address", type: "email", placeholder: "Enter your email address", required: false },
+                ].map((field, i) => (
                   <motion.div 
-                    key={label}
+                    key={field.key}
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 + i * 0.1 }}
                   >
                     <label style={{ display: "block", color: "#999", fontSize: 12, fontWeight: 600, marginBottom: 8, textTransform: "uppercase", letterSpacing: "1px" }}>
-                      {label}
+                      {field.label}
                     </label>
                     <input
-                      type={label === "Email Address" ? "email" : "text"}
-                      placeholder={`Enter your ${label.toLowerCase()}`}
+                      type={field.type}
+                      required={field.required}
+                      value={formData[field.key]}
+                      onChange={(e) => {
+                        setFormData((prev) => ({ ...prev, [field.key]: e.target.value }));
+                        if (errorMsg) setErrorMsg("");
+                      }}
+                      placeholder={field.placeholder}
                       style={{
                         width: "100%", background: "#080808", border: "1px solid #333",
                         padding: "14px 16px", borderRadius: 8, color: "#fff", fontSize: 14,
@@ -275,6 +331,8 @@ function Contact() {
                     Select Preferred Branch
                   </label>
                   <select
+                    value={formData.branch}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, branch: e.target.value }))}
                     style={{
                       width: "100%", background: "#080808", border: "1px solid #333",
                       padding: "14px 16px", borderRadius: 8, color: "#fff", fontSize: 14,
@@ -297,6 +355,8 @@ function Contact() {
                     Your Message
                   </label>
                   <textarea
+                    value={formData.message}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                     placeholder="How can we help you?"
                     rows={4}
                     style={{
@@ -309,19 +369,41 @@ function Contact() {
                   />
                 </motion.div>
 
+                {errorMsg && (
+                  <p style={{ color: "#f87171", fontSize: 13, margin: 0 }}>
+                    {errorMsg}
+                  </p>
+                )}
+
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  type="button"
+                  type="submit"
                   className="shimmer-btn"
                   style={{
                     width: "100%", padding: "16px", borderRadius: 8,
                     fontSize: 14, fontWeight: 700, textTransform: "uppercase", letterSpacing: "2px",
-                    border: "none", cursor: "pointer", marginTop: 8
+                    border: "none", cursor: "pointer", marginTop: 8,
+                    display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 10
                   }}
                 >
+                  <FaWhatsapp style={{ fontSize: 18 }} />
                   Submit Request
                 </motion.button>
+
+                {lastWhatsappUrl && (
+                  <p style={{ color: "#25D366", fontSize: 13, margin: 0, textAlign: "center" }}>
+                    Opening WhatsApp (+91 98404 31433)…{" "}
+                    <a
+                      href={lastWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#f5c518", textDecoration: "underline", fontWeight: 600 }}
+                    >
+                      Click here if it didn't open
+                    </a>
+                  </p>
+                )}
               </form>
             </motion.div>
 
@@ -389,11 +471,11 @@ function Contact() {
                   </a>
                 </div>
                 <p style={{ color: "#888", fontSize: 13, margin: 0 }}>
-                  Open Daily 5:00 AM – 11:00 PM at both locations
+                  Mon–Sat: 5:00 AM – 11:00 PM | Sun: 7:00 AM – 1:00 PM at both locations
                 </p>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", minHeight: 380 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", minHeight: 380 }}>
                 <iframe
                   title="Medavakkam Branch Map"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8088264!2d80.20497531482!3d12.9116082909!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525de65b3a47eb%3A0xc93f7a5cb1090b85!2sH4%20Fitness%20Studio!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
