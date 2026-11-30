@@ -108,10 +108,10 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-full px-4 py-1.5 mb-6"
+            className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-full px-3.5 py-1.5 mb-6 max-w-full"
           >
-            <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
-            <span className="text-yellow-400 text-xs font-semibold uppercase tracking-[2px]">
+            <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse flex-shrink-0" />
+            <span className="text-yellow-400 text-[11px] sm:text-xs font-semibold uppercase tracking-[1.5px] sm:tracking-[2px] leading-normal">
               2 Flagship Branches in Chennai · Medavakkam & Semmancheri
             </span>
           </motion.div>
@@ -121,18 +121,18 @@ function Hero() {
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-black text-white leading-tight tracking-tight display-font"
-            style={{ fontSize: "clamp(46px, 8vw, 84px)" }}
+            className="font-black text-white leading-tight tracking-tight display-font text-center w-full"
+            style={{ fontSize: "clamp(34px, 8vw, 84px)" }}
           >
             TRAIN TO BE
             <br />
             {/* Typewriter text wrapper */}
-            <span className="inline-flex items-center" style={{ minHeight: "1.12em" }}>
+            <span className="inline-flex items-center justify-center max-w-full flex-wrap" style={{ minHeight: "1.12em" }}>
               <span className="gradient-text yellow-glow-text">{text}</span>
               <motion.span 
                 animate={{ opacity: [1, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
-                style={{ display: "inline-block", width: "8px", height: "1em", backgroundColor: "#f5c518", marginLeft: "4px" }}
+                style={{ display: "inline-block", width: "6px", height: "0.9em", backgroundColor: "#f5c518", marginLeft: "4px" }}
               />
             </span>
           </motion.h1>
@@ -142,7 +142,7 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
-            className="text-gray-300 text-base md:text-lg mt-5 leading-relaxed"
+            className="text-gray-300 text-sm sm:text-base md:text-lg mt-5 leading-relaxed px-2"
             style={{ maxWidth: "520px" }}
           >
             Train with certified coaches, premium equipment and a motivating community across our{" "}
@@ -154,12 +154,12 @@ function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.65 }}
-            className="flex flex-wrap justify-center gap-4 mt-8"
+            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mt-8 w-full px-4"
           >
             <Link
               to="/contact"
               id="hero-join-btn"
-              className="shimmer-btn flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold uppercase tracking-wider hover:scale-105 transition-transform duration-200 shadow-xl shadow-yellow-400/25"
+              className="shimmer-btn flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-bold uppercase tracking-wider hover:scale-105 transition-transform duration-200 shadow-xl shadow-yellow-400/25 w-full sm:w-auto"
             >
               Start Your Journey
               <FaArrowRight className="text-xs" />
@@ -167,7 +167,7 @@ function Hero() {
             <Link
               to="/trainers"
               id="hero-trainers-btn"
-              className="flex items-center gap-2.5 border-2 border-white/25 hover:border-yellow-400 text-white hover:text-yellow-400 transition-all duration-300 px-7 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm"
+              className="flex items-center justify-center gap-2.5 border-2 border-white/25 hover:border-yellow-400 text-white hover:text-yellow-400 transition-all duration-300 px-7 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm w-full sm:w-auto"
             >
               <FaPlay className="text-xs" />
               Meet Trainers
@@ -234,16 +234,16 @@ function Hero() {
             {STATS.map((stat, i) => (
               <div
                 key={i}
-                className="text-center py-5"
+                className="text-center py-4 sm:py-5 px-2"
                 style={{
-                  borderRight:  i < 3 ? "1px solid rgba(245,197,24,0.15)" : undefined,
+                  borderRight:  (i % 2 === 0 || i < 3) ? "1px solid rgba(245,197,24,0.15)" : undefined,
                   borderTop:    i >= 2 ? "1px solid rgba(245,197,24,0.15)" : undefined,
                 }}
               >
-                <p className="text-2xl md:text-3xl font-black gradient-text display-font">
+                <p className="text-xl sm:text-2xl md:text-3xl font-black gradient-text display-font">
                   {stat.num}
                 </p>
-                <p className="text-gray-400 text-xs mt-1 uppercase tracking-wider">
+                <p className="text-gray-400 text-[10px] sm:text-xs mt-1 uppercase tracking-wider">
                   {stat.label}
                 </p>
               </div>

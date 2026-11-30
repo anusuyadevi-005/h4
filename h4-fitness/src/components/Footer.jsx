@@ -15,7 +15,7 @@ function Footer() {
     <footer style={{ background: "#fff", borderTop: "3px solid #f5c518" }}>
       <div className="container" style={{ paddingTop: 56, paddingBottom: 28 }}>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10" style={{ marginBottom: 48 }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10" style={{ marginBottom: 48 }}>
 
           {/* ── Brand ── */}
           <div>

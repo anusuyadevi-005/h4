@@ -48,15 +48,15 @@ function Navbar() {
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "72px" }}>
 
           {/* Logo */}
-          <Link to="/" style={{ display: "flex", alignItems: "center", gap: "12px", flexShrink: 0, textDecoration: "none" }}>
-            <div style={{ width: 44, height: 44, borderRadius: 10, overflow: "hidden", background: "#fff", flexShrink: 0 }}>
+          <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0, textDecoration: "none" }}>
+            <div style={{ width: 40, height: 40, borderRadius: 10, overflow: "hidden", background: "#fff", flexShrink: 0 }}>
               <img src="/logo.png" alt="H4 Fitness Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
             </div>
             <div style={{ lineHeight: 1.2 }}>
-              <p style={{ fontSize: 17, fontWeight: 900, color: "#fff", letterSpacing: "-0.03em", margin: 0 }}>
+              <p style={{ fontSize: 16, fontWeight: 900, color: "#fff", letterSpacing: "-0.03em", margin: 0 }}>
                 H4 <span style={{ color: "#f5c518" }}>FITNESS</span>
               </p>
-              <p style={{ fontSize: 9, color: "#888", letterSpacing: "1.5px", textTransform: "uppercase", margin: 0 }}>
+              <p style={{ fontSize: 8.5, color: "#888", letterSpacing: "1.2px", textTransform: "uppercase", margin: 0 }}>
                 Medavakkam · Semmancheri
               </p>
             </div>
@@ -130,12 +130,14 @@ function Navbar() {
                 border:     "none",
                 cursor:     "pointer",
                 color:      "#f5c518",
-                fontSize:   20,
-                width:      40,
-                height:     40,
+                fontSize:   22,
+                width:      44,
+                height:     44,
                 display:    "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                position:   "relative",
+                zIndex:     70,
               }}
             >
               {menuOpen ? <FaTimes /> : <FaBars />}
@@ -155,14 +157,16 @@ function Navbar() {
             style={{
               position:       "fixed",
               inset:          0,
-              zIndex:         40,
+              zIndex:         60,
               background:     "rgba(10,10,10,0.98)",
               backdropFilter: "blur(24px)",
               display:        "flex",
               flexDirection:  "column",
               alignItems:     "center",
               justifyContent: "center",
-              gap:            "32px",
+              gap:            "24px",
+              padding:        "20px",
+              overflowY:      "auto",
             }}
           >
             {navLinks.map((link, i) => (
