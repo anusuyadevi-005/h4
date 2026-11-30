@@ -64,8 +64,29 @@ img {
 ::-webkit-scrollbar-thumb   { background: var(--yellow); border-radius: 3px; }
 
 /* ─────────────────────────────────────────────
-   LAYOUT HELPERS
+   NAVBAR RESPONSIVE HELPERS
 ───────────────────────────────────────────── */
+.desktop-nav {
+  display: none !important;
+}
+.desktop-btn {
+  display: none !important;
+}
+.mobile-toggle-btn {
+  display: flex !important;
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    display: flex !important;
+  }
+  .desktop-btn {
+    display: inline-flex !important;
+  }
+  .mobile-toggle-btn {
+    display: none !important;
+  }
+}
 
 /* Universal page wrapper — pushes content below fixed navbar */
 .page-wrapper {

@@ -63,7 +63,7 @@ function Navbar() {
           </Link>
 
           {/* Desktop links */}
-          <ul style={{ display: "flex", alignItems: "center", gap: "32px", listStyle: "none", padding: 0, margin: 0 }} className="hidden md:flex">
+          <ul className="desktop-nav" style={{ alignItems: "center", gap: "28px", listStyle: "none", padding: 0, margin: 0 }}>
             {navLinks.map(link => (
               <li key={link.to}>
                 <Link
@@ -100,13 +100,13 @@ function Navbar() {
           </ul>
 
           {/* CTA + hamburger */}
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <Link
               to="/contact"
               id="nav-join-btn"
-              className="shimmer-btn hidden md:inline-flex"
+              className="shimmer-btn desktop-btn"
               style={{
-                padding:       "10px 24px",
+                padding:       "10px 22px",
                 borderRadius:  "999px",
                 fontSize:      13,
                 fontWeight:    700,
@@ -122,7 +122,7 @@ function Navbar() {
             </Link>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden"
+              className="mobile-toggle-btn"
               id="mobile-menu-toggle"
               aria-label="Toggle menu"
               style={{
@@ -133,7 +133,6 @@ function Navbar() {
                 fontSize:   22,
                 width:      44,
                 height:     44,
-                display:    "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 position:   "relative",
@@ -150,42 +149,51 @@ function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
             style={{
               position:       "fixed",
-              inset:          0,
-              zIndex:         60,
+              top:            "72px",
+              left:           0,
+              right:          0,
+              bottom:         0,
+              zIndex:         45,
               background:     "rgba(10,10,10,0.98)",
-              backdropFilter: "blur(24px)",
+              backdropFilter: "blur(20px)",
               display:        "flex",
               flexDirection:  "column",
               alignItems:     "center",
-              justifyContent: "center",
-              gap:            "24px",
-              padding:        "20px",
+              justifyContent: "flex-start",
+              paddingTop:     "36px",
+              paddingBottom:  "48px",
+              gap:            "20px",
               overflowY:      "auto",
+              borderTop:      "1px solid rgba(245,197,24,0.15)",
             }}
           >
             {navLinks.map((link, i) => (
               <motion.div
                 key={link.to}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ delay: i * 0.05 }}
               >
                 <Link
                   to={link.to}
+                  onClick={() => setMenuOpen(false)}
                   style={{
-                    fontSize:      "clamp(28px, 8vw, 40px)",
-                    fontWeight:    900,
+                    fontSize:      "20px",
+                    fontWeight:    800,
                     textTransform: "uppercase",
-                    letterSpacing: "0.1em",
+                    letterSpacing: "2px",
                     textDecoration:"none",
-                    color: location.pathname === link.to ? "#f5c518" : "#fff",
-                    fontFamily:    "'Bebas Neue', sans-serif",
+                    color: location.pathname === link.to ? "#f5c518" : "#ffffff",
+                    display:       "block",
+                    padding:       "8px 24px",
+                    textAlign:     "center",
+                    borderBottom:  location.pathname === link.to ? "2px solid #f5c518" : "2px solid transparent",
                   }}
                 >
                   {link.label}
@@ -196,20 +204,23 @@ function Navbar() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.35 }}
-              style={{ marginTop: "16px" }}
+              style={{ marginTop: "12px", width: "80%", maxWidth: "280px" }}
             >
               <Link
                 to="/contact"
+                onClick={() => setMenuOpen(false)}
                 className="shimmer-btn"
                 style={{
-                  display:       "inline-block",
-                  padding:       "16px 40px",
+                  display:       "block",
+                  width:         "100%",
+                  padding:       "14px 28px",
                   borderRadius:  "999px",
-                  fontSize:      16,
+                  fontSize:      14,
                   fontWeight:    700,
                   textTransform: "uppercase",
                   letterSpacing: "2px",
                   textDecoration:"none",
+                  textAlign:     "center",
                 }}
               >
                 Join Now
