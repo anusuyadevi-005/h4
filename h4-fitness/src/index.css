@@ -30,16 +30,22 @@
 /* ─────────────────────────────────────────────
    BASE
 ───────────────────────────────────────────── */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
   background: var(--black);
   font-family: 'Inter', system-ui, sans-serif;
   color: var(--white);
-  overflow-x: hidden;
   min-width: 320px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;

@@ -115,8 +115,8 @@ function About() {
         <div className="container">
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 56,
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+            gap: "clamp(24px, 4vw, 56px)",
             alignItems: "center"
           }}>
             {/* Text */}
@@ -343,7 +343,7 @@ function About() {
             <div style={{ width: 64, height: 2, background: "#f5c518", margin: "16px auto 24px" }} />
 
             {/* Branch Switcher Buttons */}
-            <div style={{ display: "inline-flex", background: "#161616", border: "1px solid #333", borderRadius: 999, padding: 4, gap: 4 }}>
+            <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", background: "#161616", border: "1px solid #333", borderRadius: 999, padding: 4, gap: 4, maxWidth: "100%" }}>
               {[
                 { id: 0, name: "Medavakkam Branch (4.8★)" },
                 { id: 1, name: "Semmancheri Branch (5.0★)" },

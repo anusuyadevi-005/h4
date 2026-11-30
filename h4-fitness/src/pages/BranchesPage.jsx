@@ -9,7 +9,7 @@ function BranchesPage() {
 
   return (
     <main className="page-wrapper bg-[#080808] min-h-screen flex flex-col">
-      <div className="flex-1" style={{ paddingTop: "72px" }}>
+      <div className="flex-1">
         <Branches />
       </div>
       <Footer />
